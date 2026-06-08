@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Analytics | B2B Enterprise Sales Dashboard</title>
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Dashboard Header -->
+        <header>
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i data-lucide="trending-up"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Aura Analytics</h1>
+                    <span>Enterprise Sales Engine</span>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <!-- Real-time Simulator Toggle -->
+                <div class="switch-control" title="Simulates new sales orders in real-time">
+                    <span>Live Telemetry</span>
+                    <label class="switch">
+                        <input type="checkbox" id="realtime-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <!-- Theme Selector -->
+                <button class="btn-icon" id="theme-toggle" title="Toggle Light/Dark Theme">
+                    <i data-lucide="moon" id="theme-icon"></i>
+                </button>
+
+                <!-- Export Options -->
+                <button class="btn-primary" id="export-excel-btn">
+                    <i data-lucide="file-spreadsheet"></i> Export Excel
+                </button>
+                <button class="btn-secondary" id="export-pdf-btn">
+                    <i data-lucide="download"></i> Export PDF Report
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard View -->
+        <main>
+            <!-- Advanced Filters panel -->
+            <section class="card filter-bar">
+                <!-- Search input -->
+                <div class="filter-group">
+                    <label for="global-search">Global Search</label>
+                    <div class="search-input-wrapper">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="global-search" class="filter-input" placeholder="Search customer, product, rep...">
+                    </div>
+                </div>
+
+                <!-- Date Range Picker -->
+                <div class="filter-group">
+                    <label for="date-start">Date From</label>
+                    <input type="date" id="date-start" class="filter-input">
+                </div>
+                <div class="filter-group">
+                    <label for="date-end">Date To</label>
+                    <input type="date" id="date-end" class="filter-input">
+                </div>
+
+                <!-- Region Filter -->
+                <div class="filter-group">
+                    <label for="region-filter">Region</label>
+                    <select id="region-filter" class="filter-input">
+                        <option value="all">All Regions</option>
+                        <option value="North America">North America</option>
+                        <option value="Europe">Europe</option>
+                        <option value="Asia-Pacific">Asia-Pacific</option>
+                        <option value="Latin America">Latin America</option>
+                    </select>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="filter-group">
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter" class="filter-input">
+                        <option value="all">All Categories</option>
+                        <option value="Software">Software</option>
+                        <option value="Hardware">Hardware</option>
+                        <option value="Professional Services">Professional Services</option>
+                        <option value="Support & Maintenance">Support & Maintenance</option>
+                    </select>
+                </div>
+
+                <!-- Sales Rep Filter -->
+                <div class="filter-group">
+                    <label for="rep-filter">Sales Rep</label>
+                    <select id="rep-filter" class="filter-input">
+                        <option value="all">All Representatives</option>
+                    </select>
+                </div>
+
+                <!-- Reset Filters Button -->
+                <button class="btn-secondary" id="reset-filters-btn" title="Reset all filters to default">
+                    <i data-lucide="rotate-ccw"></i> Reset
+                </button>
+            </section>
+
+            <!-- Top KPI Cards Grid -->
+            <section class="kpi-grid">
+                <!-- KPI 1: Revenue -->
+                <div class="card kpi-card kpi-revenue" id="kpi-revenue">
+                    <div class="pulse-indicator"></div>
+                    <div class="kpi-header">
+                        <span class="kpi-title">Total Revenue</span>
+                        <div class="kpi-icon-wrapper">
+                            <i data-lucide="dollar-sign"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-value" id="val-revenue">$0.00</span>
+                    </div>
+                    <div class="kpi-trend trend-up">
+                        <i data-lucide="arrow-up-right"></i>
+                        <span id="trend-revenue">+0.0%</span>
+                        <span class="kpi-period">vs past period</span>
+                    </div>
+                    <div class="kpi-sparkline" id="sparkline-revenue"></div>
+                </div>
+
+                <!-- KPI 2: Profit -->
+                <div class="card kpi-card kpi-profit" id="kpi-profit">
+                    <div class="pulse-indicator"></div>
+                    <div class="kpi-header">
+                        <span class="kpi-title">Total Profit</span>
+                        <div class="kpi-icon-wrapper">
+                            <i data-lucide="coins"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-value" id="val-profit">$0.00</span>
+                    </div>
+                    <div class="kpi-trend trend-up">
+                        <i data-lucide="arrow-up-right"></i>
+                        <span id="trend-profit">+0.0%</span>
+                        <span class="kpi-period">vs past period</span>
+                    </div>
+                    <div class="kpi-sparkline" id="sparkline-profit"></div>
+                </div>
+
+                <!-- KPI 3: Orders -->
+                <div class="card kpi-card kpi-orders" id="kpi-orders">
+                    <div class="pulse-indicator"></div>
+                    <div class="kpi-header">
+                        <span class="kpi-title">Total Orders</span>
+                        <div class="kpi-icon-wrapper">
+                            <i data-lucide="shopping-bag"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-value" id="val-orders">0</span>
+                    </div>
+                    <div class="kpi-trend trend-up">
+                        <i data-lucide="arrow-up-right"></i>
+                        <span id="trend-orders">+0.0%</span>
+                        <span class="kpi-period">vs past period</span>
+                    </div>
+                    <div class="kpi-sparkline" id="sparkline-orders"></div>
+                </div>
+
+                <!-- KPI 4: Profit Margin -->
+                <div class="card kpi-card kpi-margin" id="kpi-margin">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Profit Margin</span>
+                        <div class="kpi-icon-wrapper">
+                            <i data-lucide="percent"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-value" id="val-margin">0.0%</span>
+                    </div>
+                    <div class="kpi-trend trend-up">
+                        <i data-lucide="arrow-up-right"></i>
+                        <span id="trend-margin">+0.0%</span>
+                        <span class="kpi-period">vs past period</span>
+                    </div>
+                    <div class="kpi-sparkline" id="sparkline-margin"></div>
+                </div>
+
+                <!-- KPI 5: Average Order Value -->
+                <div class="card kpi-card kpi-aov" id="kpi-aov">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Avg Order Value</span>
+                        <div class="kpi-icon-wrapper">
+                            <i data-lucide="activity"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-value" id="val-aov">$0.00</span>
+                    </div>
+                    <div class="kpi-trend trend-down">
+                        <i data-lucide="arrow-down-left"></i>
+                        <span id="trend-aov">-0.0%</span>
+                        <span class="kpi-period">vs past period</span>
+                    </div>
+                    <div class="kpi-sparkline" id="sparkline-aov"></div>
+                </div>
+
+                <!-- KPI 6: Customer Growth Rate -->
+                <div class="card kpi-card kpi-growth" id="kpi-growth">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Customer Growth</span>
+                        <div class="kpi-icon-wrapper">
+                            <i data-lucide="users"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-value" id="val-growth">+0.0%</span>
+                    </div>
+                    <div class="kpi-trend trend-up">
+                        <i data-lucide="arrow-up-right"></i>
+                        <span id="trend-growth">+0.0%</span>
+                        <span class="kpi-period">vs past period</span>
+                    </div>
+                    <div class="kpi-sparkline" id="sparkline-growth"></div>
+                </div>
+            </section>
+
+            <!-- Visualizations Dashboard Grid -->
+            <section class="charts-grid" id="dashboard-pdf-area">
+                <!-- 1. Revenue Trend Line Chart -->
+                <div class="card chart-card col-8">
+                    <div class="chart-header">
+                        <div>
+                            <h2 class="chart-title">Revenue Trend Analysis</h2>
+                            <span class="chart-subtitle">Historical billings over time with gradient metrics</span>
+                        </div>
+                        <div class="chart-actions">
+                            <button class="active" id="btn-trend-monthly">Monthly</button>
+                            <button id="btn-trend-weekly">Weekly</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div id="chart-revenue-trend"></div>
+                    </div>
+                </div>
+
+                <!-- 2. Revenue by Category Donut Chart -->
+                <div class="card chart-card col-4">
+                    <div class="chart-header">
+                        <div>
+                            <h2 class="chart-title">Category Distribution</h2>
+                            <span class="chart-subtitle">Revenue contribution split by product vertical</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div id="chart-category-donut"></div>
+                    </div>
+                </div>
+
+                <!-- 3. Sales by Region Gradient Bar Chart -->
+                <div class="card chart-card col-6">
+                    <div class="chart-header">
+                        <div>
+                            <h2 class="chart-title">Regional Performance Summary</h2>
+                            <span class="chart-subtitle">Billing and orders overview by continent</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div id="chart-regional-bar"></div>
+                    </div>
+                </div>
+
+                <!-- 4. Profit vs Revenue Scatter Chart -->
+                <div class="card chart-card col-6">
+                    <div class="chart-header">
+                        <div>
+                            <h2 class="chart-title">Profitability Analysis Matrix</h2>
+                            <span class="chart-subtitle">Scatter distribution comparing profit margin vs revenue size</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div id="chart-profit-revenue-scatter"></div>
+                    </div>
+                </div>
+
+                <!-- 5. Top 10 Products Horizontal Bar Chart -->
+                <div class="card chart-card col-4">
+                    <div class="chart-header">
+                        <div>
+                            <h2 class="chart-title">Top 10 Products</h2>
+                            <span class="chart-subtitle">Highest billing products in portfolio</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div id="chart-top-products"></div>
+                    </div>
+                </div>
+
+                <!-- 6. Monthly Performance Heatmap -->
+                <div class="card chart-card col-4">
+                    <div class="chart-header">
+                        <div>
+                            <h2 class="chart-title">Activity Heatmap</h2>
+                            <span class="chart-subtitle">Order volume by month and weekday</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div id="chart-performance-heatmap"></div>
+                    </div>
+                </div>
+
+                <!-- 7. Sales Funnel Visualization -->
+                <div class="card chart-card col-4">
+                    <div class="chart-header">
+                        <div>
+                            <h2 class="chart-title">Pipeline Conversion</h2>
+                            <span class="chart-subtitle">Deal stages and transaction conversions</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div id="chart-sales-funnel"></div>
+                    </div>
+                </div>
+
+                <!-- 8. Interactive Regional Performance Map -->
+                <div class="card chart-card col-12">
+                    <div class="chart-header">
+                        <div>
+                            <h2 class="chart-title">Interactive Enterprise Regional Map</h2>
+                            <span class="chart-subtitle">Click a region to drill down and apply global dashboard filters</span>
+                        </div>
+                        <div class="chart-actions">
+                            <span style="font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 6px;">
+                                <span style="width: 10px; height: 10px; border-radius: 50%; background: var(--secondary);"></span>
+                                Active Filter Selection
+                            </span>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="display: flex; justify-content: center; align-items: center;">
+                        <!-- Stylized SVG World Map -->
+                        <svg viewBox="0 0 1000 480" width="100%" height="100%" id="svg-world-map">
+                            <!-- Background Map Graticule Grid -->
+                            <rect width="1000" height="480" fill="transparent"/>
+                            
+                            <!-- Stylized North America Region Group -->
+                            <g class="region-group" id="region-group-na" data-region="North America">
+                                <path class="region-path" d="M 100,60 L 250,60 L 300,100 L 320,180 L 250,260 L 150,260 L 80,180 Z" />
+                                <text x="180" y="160" fill="var(--text-primary)" font-weight="600" font-size="14" pointer-events="none">NORTH AMERICA</text>
+                                <text x="180" y="180" id="map-val-na" fill="var(--primary)" font-size="12" font-weight="700" pointer-events="none">$0.00</text>
+                            </g>
+
+                            <!-- Stylized Europe Region Group -->
+                            <g class="region-group" id="region-group-eu" data-region="Europe">
+                                <path class="region-path" d="M 420,80 L 580,80 L 610,140 L 570,220 L 440,220 L 400,150 Z" />
+                                <text x="490" y="140" fill="var(--text-primary)" font-weight="600" font-size="14" pointer-events="none">EUROPE</text>
+                                <text x="490" y="160" id="map-val-eu" fill="var(--primary)" font-size="12" font-weight="700" pointer-events="none">$0.00</text>
+                            </g>
+
+                            <!-- Stylized Asia-Pacific Region Group -->
+                            <g class="region-group" id="region-group-ap" data-region="Asia-Pacific">
+                                <path class="region-path" d="M 640,100 L 880,100 L 920,240 L 850,380 L 720,380 L 620,220 Z" />
+                                <text x="770" y="220" fill="var(--text-primary)" font-weight="600" font-size="14" pointer-events="none">ASIA-PACIFIC</text>
+                                <text x="770" y="240" id="map-val-ap" fill="var(--primary)" font-size="12" font-weight="700" pointer-events="none">$0.00</text>
+                            </g>
+
+                            <!-- Stylized Latin America Region Group -->
+                            <g class="region-group" id="region-group-la" data-region="Latin America">
+                                <path class="region-path" d="M 220,280 L 320,280 L 380,360 L 320,460 L 240,420 L 200,340 Z" />
+                                <text x="280" y="360" fill="var(--text-primary)" font-weight="600" font-size="14" pointer-events="none">LATIN AMERICA</text>
+                                <text x="280" y="380" id="map-val-la" fill="var(--primary)" font-size="12" font-weight="700" pointer-events="none">$0.00</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Insights Panel Section -->
+            <section class="card">
+                <div class="chart-header" style="margin-bottom: 20px;">
+                    <div>
+                        <h2 class="chart-title">AI Business Insights Engine</h2>
+                        <span class="chart-subtitle">Heuristics-based analytical findings from active sales dataset</span>
+                    </div>
+                </div>
+                <div class="insights-grid" id="insights-container">
+                    <!-- Dynamic insights rendered by app.js -->
+                </div>
+            </section>
+
+            <!-- Detailed Sales Orders Table Card -->
+            <section class="card table-card">
+                <div class="table-header">
+                    <div>
+                        <h2 class="chart-title">Enterprise Sales Transaction Ledger</h2>
+                        <span class="chart-subtitle">Granular transactional listing of orders</span>
+                    </div>
+                    <div class="filter-group table-search">
+                        <div class="search-input-wrapper">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="table-search-input" class="filter-input" placeholder="Search customer, product or rep...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer Name</th>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Product</th>
+                                <th>Region</th>
+                                <th>Sales Rep</th>
+                                <th style="text-align: right;">Qty</th>
+                                <th style="text-align: right;">Revenue</th>
+                                <th style="text-align: right;">Profit</th>
+                                <th style="text-align: right;">Discount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Dynamic rows rendered by app.js -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Table Footer & Pagination -->
+                <div class="table-footer">
+                    <span id="table-showing-info">Showing 1 to 10 of 100 entries</span>
+                    <div class="pagination-controls">
+                        <button class="pagination-btn" id="prev-page-btn"><i data-lucide="chevron-left"></i></button>
+                        <span id="current-page-number" style="font-weight: 600;">1</span>
+                        <button class="pagination-btn" id="next-page-btn"><i data-lucide="chevron-right"></i></button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Live Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- External CDNs -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- Code Files -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
